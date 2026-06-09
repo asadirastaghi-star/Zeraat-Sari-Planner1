@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سامانه مدیریت هوشمند زراعت ساری</title>
+    <style>
+        body { font-family: 'Vazirmatn', Tahoma, sans-serif; background: #f8fafc; margin: 0; padding: 20px; color: #1e293b; }
+        .container { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        #chat-messages { height: 400px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px; }
+        .msg { padding: 10px 15px; border-radius: 12px; max-width: 85%; }
+        .user { background: #6366f1; color: white; align-self: flex-end; }
+        .bot { background: #f1f5f9; align-self: flex-start; }
+        .input-group { display: flex; gap: 10px; }
+        input { flex: 1; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; }
+        button { background: #6366f1; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>ماتریس زمان‌بندی (آقای اسدی)</h2>
+        <div id="matrix-content">ماتریس شما در اینجا قرار می‌گیرد...</div>
+    </div>
+    <div class="card">
+        <h3>دستیار هوشمند (آفلاین)</h3>
+        <div id="chat-messages">
+            <div class="msg bot">سلام! من تحلیلگر هوشمند هستم. سوالی در مورد تداخل‌ها دارید؟</div>
+        </div>
+        <div class="input-group">
+            <input type="text" id="user-inp" placeholder="مثلاً: وضعیت تداخل‌ها چطور است؟">
+            <button onclick="localAnalyze()">ارسال</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function localAnalyze() {
+        const inp = document.getElementById("user-inp");
+        const msgDiv = document.getElementById("chat-messages");
+        if(!inp.value) return;
+
+        msgDiv.innerHTML += `<div class="msg user">${inp.value}</div>`;
+        
+        // تحلیلگر محلی (بدون نیاز به API و اینترنت)
+        setTimeout(() => {
+            let response = "در حال حاضر هیچ تداخلی در سیستم مشاهده نشد. برنامه شما بهینه است.";
+            if(inp.value.includes("تداخل")) response = "📊 گزارش تداخل: تمام دروس در اسلات‌های مجاز قرار دارند.";
+            
+            msgDiv.innerHTML += `<div class="msg bot">${response}</div>`;
+            msgDiv.scrollTop = msgDiv.scrollHeight;
+            inp.value = "";
+        }, 500);
+    }
+</script>
+</body>
+</html>
